@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reveal</title>
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: 'Arial Black', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .step { display: none; width: 100%; animation: fadeIn 0.4s ease-in; }
+        .active { display: block; }
+
+        img {
+            max-height: 70vh;
+            max-width: 90%;
+            border: 8px solid #fff;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Special style for the Monkey */
+        .monkey-face {
+            border-color: #ff00ea;
+            animation: shake 0.1s infinite;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 20px 50px;
+            font-size: 24px;
+            background: linear-gradient(45deg, #ff0000, #ff8800);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        button:hover { transform: scale(1.1); filter: brightness(1.2); }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+        @keyframes shake {
+            0% { transform: rotate(1deg); }
+            50% { transform: rotate(-1deg); }
+            100% { transform: rotate(1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="step active">
+        <h1 style="font-size: 50px;">WHO IS THIS?</h1>
+        <button onclick="go(1, 2)">Start Presentation</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>THE SQUAD...</h2>
+        <img src="image1.jpg">
+        <br>
+        <button onclick="go(2, 3)">NEXT PHOTO &gt;&gt;</button>
+    </div>
+
+    <div id="step3" class="step">
+        <h2>ALMOST THERE...</h2>
+        <img src="image2.jpg">
+        <br>
+        <button onclick="go(3, 4)">WHO IS LEFT? &gt;&gt;</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h1 style="color: #ff00ea; font-size: 60px;">IT'S YOU! 😂</h1>
+        <img src="image3.jpg" class="monkey-face">
+        <br>
+        <button onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+
+    <script>
+        function go(current, next) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + next).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
